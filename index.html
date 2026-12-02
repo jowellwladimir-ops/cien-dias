@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 días contigo ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #080414;
+    color: white;
+}
+
+.scene {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+    overflow: hidden;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#scene1 {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(36, 16, 68, 0.82) 0%,
+            rgba(16, 8, 33, 0.82) 48%,
+            rgba(5, 3, 13, 0.88) 100%
+        );
+    z-index: 1;
+}
+
+#scene2 {
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(33, 16, 57, 0.82) 0%,
+            rgba(16, 9, 31, 0.82) 55%,
+            rgba(5, 3, 13, 0.88) 100%
+        );
+    z-index: 2;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    animation: appear 2s ease;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #f4eaff;
+    text-shadow: 0 0 25px #b98cff;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    color: #d9c9ee;
+    letter-spacing: 1px;
+    margin-bottom: 45px;
+}
+
+.open-button {
+    border: 1px solid rgba(220, 190, 255, 0.7);
+    background: rgba(143, 91, 197, 0.18);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 40px;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 0 20px rgba(174, 119, 255, 0.2);
+}
+
+.open-button:hover {
+    background: rgba(177, 126, 235, 0.35);
+    box-shadow: 0 0 35px rgba(193, 150, 255, 0.6);
+    transform: scale(1.06);
+}
+
+.letter-container {
+    position: relative;
+    z-index: 3;
+    width: min(850px, 94vw);
+    max-height: 78vh;
+    overflow-y: auto;
+    padding: clamp(20px, 5vw, 45px);
+    border: 1px solid rgba(220, 190, 255, 0.25);
+    border-radius: 22px;
+    background: rgba(12, 5, 27, 0.72);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 45px rgba(151, 105, 220, 0.15);
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: #8c69b6 transparent;
+}
+
+.letter-container h2 {
+    color: #e9d5ff;
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: normal;
+    margin-bottom: 28px;
+    text-shadow: 0 0 15px #a879d5;
+}
+
+#letter {
+    color: #f4eafa;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    line-height: 2;
+    text-align: left;
+    white-space: pre-wrap;
+    min-height: 100px;
+}
+
+.love-ending {
+    margin-top: 30px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.love-ending.show {
+    opacity: 1;
+}
+
+.love-ending h2 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #ffb9dc;
+    text-shadow: 0 0 25px #f06eb6;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.love-ending p {
+    color: #e6d2f7;
+    font-size: 1.1rem;
+}
+
+.signature {
+    position: fixed;
+    bottom: 18px;
+    right: 22px;
+    z-index: 20;
+    font-family: Georgia, serif;
+    color: rgba(220, 205, 255, 0.65);
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #c5a1ff;
+}
+
+/* MARIPOSAS */
+
+.butterfly-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.butterfly {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left: var(--left);
+    top: var(--top);
+    opacity: 0;
+    animation: gentleFlight var(--duration) var(--delay) infinite ease-in-out;
+    filter: drop-shadow(0 0 9px var(--glow));
+    will-change: transform, opacity;
+}
+
+.butterfly svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: floating 5s ease-in-out infinite;
+}
+
+.butterfly .wing {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wingFlap 1.8s ease-in-out infinite;
+}
+
+.butterfly .left-wing {
+    transform-origin: 100% 50%;
+}
+
+.butterfly .right-wing {
+    transform-origin: 0% 50%;
+}
+
+@keyframes gentleFlight {
+    0% {
+        opacity: 0;
+        transform: translate(0, 30px) rotate(-8deg) scale(.75);
+    }
+    12% {
+        opacity: .85;
+    }
+    35% {
+        transform: translate(35px, -45px) rotate(8deg) scale(1);
+    }
+    60% {
+        transform: translate(-15px, -90px) rotate(-5deg) scale(.95);
+    }
+    82% {
+        opacity: .8;
+        transform: translate(45px, -130px) rotate(9deg) scale(.9);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-10px, -180px) rotate(-8deg) scale(.75);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+@keyframes wingFlap {
+    0%, 100% {
+        scale: 1 1;
+    }
+    50% {
+        scale: .78 1;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* CONTROL DE MÚSICA */
+.music-control {
+    position: fixed;
+    left: 22px;
+    bottom: 18px;
+    z-index: 30;
+    border: 1px solid rgba(220, 190, 255, 0.42);
+    background: rgba(20, 10, 38, 0.72);
+    color: #eadcff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, background 0.3s ease, border-color 0.3s ease;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 18px rgba(174, 119, 255, 0.14);
+}
+.music-control.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.music-control:hover {
+    background: rgba(143, 91, 197, 0.32);
+    border-color: rgba(220, 190, 255, 0.75);
+}
+
+@media (max-width: 600px) {
+    .letter-container {
+        max-height: 78vh;
+    }
+
+    #letter {
+        line-height: 1.8;
+    }
+
+    .music-control {
+        left: 14px;
+        bottom: 12px;
+        font-size: 0.8rem;
+        padding: 9px 13px;
+    }
+
+    .signature {
+        font-size: 12px;
+        bottom: 12px;
+        right: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .butterfly,
+    .butterfly svg,
+    .butterfly .wing {
+        animation-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="bgMusic" src="cancion.mp3" loop preload="auto"></audio>
+<button id="musicControl" class="music-control" type="button"
+        onclick="toggleMusic()" aria-label="Pausar música">
+    Ⅱ Pausar
+</button>
+
+<!-- PRIMERA ESCENA -->
+<section id="scene1" class="scene active">
+    <div class="content">
+        <h1>Un universo para ti</h1>
+        <p class="subtitle">Hay algo que quiero decirte...</p>
+
+        <button class="open-button" onclick="openSecondScene()">
+            ♡ CLICK AQUÍ ♡
+        </button>
+    </div>
+</section>
+
+<!-- SEGUNDA ESCENA -->
+<section id="scene2" class="scene">
+
+    <div class="butterfly-layer" id="butterflyLayer"></div>
+
+    <div class="letter-container">
+        <h2>Para ti, mi amor ❤️</h2>
+
+        <div id="letter"></div>
+
+        <div class="love-ending" id="loveEnding">
+            <h2>TE AMO ❤️</h2>
+            <p>Con todo mi corazón.</p>
+        </div>
+    </div>
+
+    <div class="signature">JW ✦</div>
+</section>
+
+<script>
+
+
+/* MÚSICA DE FONDO */
+
+const bgMusic = document.getElementById("bgMusic");
+const musicControl = document.getElementById("musicControl");
+
+bgMusic.volume = 0.38;
+
+function updateMusicControl() {
+    if (bgMusic.paused) {
+        musicControl.textContent = "▶ Reproducir";
+        musicControl.setAttribute("aria-label", "Reproducir música");
+    } else {
+        musicControl.textContent = "Ⅱ Pausar";
+        musicControl.setAttribute("aria-label", "Pausar música");
+    }
+}
+
+function startMusic() {
+    musicControl.classList.add("show");
+
+    bgMusic.play()
+        .then(updateMusicControl)
+        .catch(() => {
+            // Si el navegador bloquea el inicio, el botón permitirá reproducirla manualmente.
+            musicControl.textContent = "▶ Reproducir";
+            musicControl.setAttribute("aria-label", "Reproducir música");
+        });
+}
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play()
+            .then(updateMusicControl)
+            .catch(updateMusicControl);
+    } else {
+        bgMusic.pause();
+        updateMusicControl();
+    }
+}
+
+/* ESTRELLAS */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let shootingStars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 180; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5 + 0.3,
+            alpha: Math.random(),
+            speed: Math.random() * 0.008 + 0.002
+        });
+    }
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+        star.alpha += star.speed;
+
+        if (star.alpha > 1 || star.alpha < 0.15) {
+            star.speed *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.fill();
+    });
+
+    shootingStars.forEach((s, index) => {
+        s.x += s.speed;
+        s.y += s.speed * 0.35;
+        s.life--;
+
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - 80, s.y - 28);
+        ctx.strokeStyle = `rgba(220,190,255,${s.life / 60})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (s.life <= 0) {
+            shootingStars.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+setInterval(() => {
+    if (Math.random() > 0.35) {
+        shootingStars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height * 0.5,
+            speed: Math.random() * 5 + 4,
+            life: 60
+        });
+    }
+}, 3500);
+
+
+/* CAMBIO DE ESCENA */
+
+function openSecondScene() {
+    document.getElementById("scene1").classList.remove("active");
+
+    // La música comienza con el clic del usuario para evitar el bloqueo del navegador.
+    startMusic();
+
+    setTimeout(() => {
+        document.getElementById("scene2").classList.add("active");
+        createButterflies();
+        startLetter();
+    }, 1000);
+}
+
+
+/* MARIPOSAS SVG */
+
+const butterflyColors = [
+    {
+        wing: "#83DFFF",
+        detail: "#D8F6FF",
+        glow: "rgba(90,205,255,.55)"
+    },
+    {
+        wing: "#FFFFFF",
+        detail: "#DCEBFF",
+        glow: "rgba(255,255,255,.55)"
+    },
+    {
+        wing: "#B8EDFF",
+        detail: "#F5FDFF",
+        glow: "rgba(120,220,255,.5)"
+    },
+    {
+        wing: "#D8C7FF",
+        detail: "#F6EEFF",
+        glow: "rgba(195,160,255,.45)"
+    },
+    {
+        wing: "#C5F4F2",
+        detail: "#F1FFFF",
+        glow: "rgba(150,245,235,.45)"
+    }
+];
+
+function butterflySVG(color) {
+    return `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+
+        <g class="wing left-wing">
+            <path d="M48 48
+                     C32 12 4 13 9 43
+                     C12 62 31 67 47 55
+                     C28 65 26 91 43 85
+                     C53 80 52 61 50 51 Z"
+                  fill="${color.wing}"
+                  stroke="${color.detail}"
+                  stroke-width="2"/>
+
+            <path d="M43 47 C28 34 20 32 14 39"
+                  fill="none"
+                  stroke="${color.detail}"
+                  stroke-width="2"
+                  opacity=".8"/>
+        </g>
+
+        <g class="wing right-wing">
+            <path d="M52 48
+                     C68 12 96 13 91 43
+                     C88 62 69 67 53 55
+                     C72 65 74 91 57 85
+                     C47 80 48 61 50 51 Z"
+                  fill="${color.wing}"
+                  stroke="${color.detail}"
+                  stroke-width="2"/>
+
+            <path d="M57 47 C72 34 80 32 86 39"
+                  fill="none"
+                  stroke="${color.detail}"
+                  stroke-width="2"
+                  opacity=".8"/>
+        </g>
+
+        <path d="M50 37 Q44 23 39 25"
+              stroke="${color.detail}"
+              stroke-width="1.8"
+              fill="none"
+              stroke-linecap="round"/>
+
+        <path d="M50 37 Q56 23 61 25"
+              stroke="${color.detail}"
+              stroke-width="1.8"
+              fill="none"
+              stroke-linecap="round"/>
+
+        <ellipse cx="50" cy="54" rx="3.2" ry="15"
+                 fill="${color.detail}"/>
+
+    </svg>`;
+}
+
+function createButterflies() {
+    const layer = document.getElementById("butterflyLayer");
+
+    if (layer.children.length > 0) return;
+
+    const total = 16;
+
+    for (let i = 0; i < total; i++) {
+        const color = butterflyColors[i % butterflyColors.length];
+
+        const butterfly = document.createElement("div");
+        butterfly.className = "butterfly";
+
+        const size = Math.random() * 20 + 24;
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+
+        const duration = Math.random() * 18 + 28;
+        const delay = Math.random() * -35;
+
+        butterfly.style.setProperty("--size", size + "px");
+        butterfly.style.setProperty("--left", left + "%");
+        butterfly.style.setProperty("--top", top + "%");
+        butterfly.style.setProperty("--duration", duration + "s");
+        butterfly.style.setProperty("--delay", delay + "s");
+        butterfly.style.setProperty("--glow", color.glow);
+
+        butterfly.innerHTML = butterflySVG(color);
+
+        layer.appendChild(butterfly);
+    }
+}
+
+
+/* MENSAJE */
+
+const message = `No pudiste estar físicamente a mi lado durante aquellos días, ni acompañarme en cada momento como quizás ambos hubiéramos querido, pero encontraste la manera de hacerme sentir que seguía siendo parte de los tuyos, que, incluso en la distancia, había un lugar para mí. & ahora que puedo detenerme a leer cada palabra, cada detalle & cada muestra de cariño, comprendo algo que quizá en aquellos momentos no fui capaz de entender: nunca estuve tan solo como llegué a sentirme. Porque, aunque no pudiera verte ni tenerte cerca, de alguna manera encontraste la forma de abrazarme el corazón y recordarme que también había personas pensando en mí, no dejaste de escribirme pese a q sabías q no te iba a responder amor🥺...`;
+
+let letterStarted = false;
+
+function startLetter() {
+    if (letterStarted) return;
+
+    letterStarted = true;
+
+    const letter = document.getElementById("letter");
+    let index = 0;
+
+    function typeWriter() {
+        if (index < message.length) {
+            letter.textContent += message.charAt(index);
+            index++;
+
+            const speed = message.charAt(index - 1) === " " ? 42 : 32;
+
+            letter.parentElement.scrollTop =
+                letter.parentElement.scrollHeight;
+
+            setTimeout(typeWriter, speed);
+        } else {
+            setTimeout(() => {
+                document.getElementById("loveEnding").classList.add("show");
+
+                letter.parentElement.scrollTop =
+                    letter.parentElement.scrollHeight;
+            }, 900);
+        }
+    }
+
+    typeWriter();
+}
+
+</script>
+
+</body>
+</html>
